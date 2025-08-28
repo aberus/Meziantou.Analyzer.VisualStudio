@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+	<Metadata>
+		<Identity Id="eb9e210d-f532-45ea-a21e-9aa8dcc734d4" Version="2.0.199" Language="en-US" Publisher="Meziantou" />
+		<DisplayName>Meziantou Analyzer</DisplayName>
+		<Description xml:space="preserve">A Roslyn analyzer to enforce some good practices in C# in terms of design, usage, security, performance, and style.</Description>
+		<MoreInfo>https://github.com/meziantou/Meziantou.Analyzer</MoreInfo>
+		<License>LICENSE.txt</License>
+		<ReleaseNotes>https://github.com/meziantou/Meziantou.Analyzer/releases</ReleaseNotes>
+		<Icon>icon.png</Icon>
+		<Tags>Roslyn;Refactoring;Analyzer;CodeAnalysis;C#;CSharp;Productivity;Diagnostic</Tags>
+	</Metadata>
+	<Installation>
+		<InstallationTarget Version="[16.0,17.0)" Id="Microsoft.VisualStudio.Community">
+			<ProductArchitecture>x86</ProductArchitecture>
+		</InstallationTarget>
+		<InstallationTarget Version="[17.0,18.0)" Id="Microsoft.VisualStudio.Community">
+			<ProductArchitecture>amd64</ProductArchitecture>
+		</InstallationTarget>
+		<InstallationTarget Version="[17.0,18.0)" Id="Microsoft.VisualStudio.Community">
+			<ProductArchitecture>arm64</ProductArchitecture>
+		</InstallationTarget>
+	</Installation>
+	<Dependencies>
+		<Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.7.2,)" />
+	</Dependencies>
+	<Assets>
+		<Asset Type="Microsoft.VisualStudio.Analyzer" d:Source="File" Path="Meziantou.Analyzer.dll" />
+	</Assets>
+	<Prerequisites>
+		<Prerequisite Id="Microsoft.VisualStudio.Component.Roslyn.LanguageServices" Version="[17.0,)" DisplayName="C# and Visual Basic" />
+		<Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+	</Prerequisites>
+</PackageManifest>

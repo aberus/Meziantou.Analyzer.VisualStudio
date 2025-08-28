@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFramework>net472</TargetFramework>
+	<OutputType>Library</OutputType>
+	<GeneratePkgDefFile>false</GeneratePkgDefFile>
+	<IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+	<IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+	<IncludeDebugSymbolsInLocalVSIXDeployment>false</IncludeDebugSymbolsInLocalVSIXDeployment>
+	<CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+	<StartAction>Program</StartAction>
+	<StartProgram Condition="'$(DevEnvDir)' != ''">$(DevEnvDir)devenv.exe</StartProgram>
+	<StartArguments>/rootsuffix Exp</StartArguments>
+	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	<CustomAfterMicrosoftCSharpTargets Condition="$(VsSDKInstall) != ''">$(VsSDKInstall)\Microsoft.VsSDK.targets</CustomAfterMicrosoftCSharpTargets>
+  </PropertyGroup>
+  <!--<ItemGroup>
+	<None Update="source.extension.vsixmanifest">
+	  <SubType>Designer</SubType>
+	</None>
+  </ItemGroup>-->
+  <ItemGroup>
+	<PackageReference Include="Meziantou.Analyzer">
+	  <Version>2.0.213</Version>
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  <PrivateAssets>all</PrivateAssets>
+	</PackageReference>
+	<PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
+	<PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2101">
+	  <PrivateAssets>all</PrivateAssets>
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	</PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+	<Content Include="icon.png">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  <IncludeInVSIX>true</IncludeInVSIX>
+	</Content>
+	<Content Include="LICENSE.txt">
+	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  <IncludeInVSIX>true</IncludeInVSIX>
+	</Content>
+  </ItemGroup>
+</Project>
